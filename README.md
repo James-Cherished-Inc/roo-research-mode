@@ -34,32 +34,27 @@ This repository contains the code for a custom Roo Code mode ("ResearchMode") th
 ## Quick Start: Automated Setup with Roo
 
 The easiest way to set up ResearchMode is to let Roo configure it for you.
+(Replace URL with https://github.com/James-Cherished/rooresearcher.git for experimental releases, or with your fork's URL)
 
-1.  **Clone the Repository & Install Dependencies:**
-    ```bash
-    git clone https://github.com/James-Cherished/rooresearcher.git # Or your fork's URL
-    cd rooresearcher
-    npm install
-    ```
-
-Replace URL with https://github.com/James-Cherished/rooresearcher.git for experimental releases, or with your fork's URL
-
-2.  **Start Roo Code & Provide Setup Task:**
-    *   Open the `rooresearcher` folder in VS Code.
-    *   Ensure the Roo Code extension is enabled.
-    *   Start a new task with Roo Code (e.g., using the chat panel) and give it the following prompt:
+2.  **Start Roo Code & give it the following prompt:**
 
         ```plaintext
         Task: Configure and activate the ResearchMode from this repository.
 
         Steps:
-        1. Verify prerequisites: Check if Node.js (v14+), npm, and Lynx are installed and available in the system PATH. If Lynx is missing, attempt to install it using the appropriate command for the OS (e.g., 'sudo apt update && sudo apt install lynx -y' for Debian/Ubuntu).
-        2. API Key Setup: Check if a `.env` file exists. If not, copy `.env.example` to `.env`. Ask me for my Perplexity API key (obtainable from https://www.perplexity.ai/settings/api) and update the `PERPLEXITY_API_KEY` value in the `.env` file.
-        3. Roo Code Configuration:
+        1.  **Clone the Repository & Install Dependencies:**
+            ```bash
+            git clone https://github.com/James-Cherished-Inc/roo-research-mode # Or your fork's URL
+            cd rooresearcher
+            npm install
+            ```
+        2. Verify prerequisites: Check if Node.js (v14+), npm, and Lynx are installed and available in the system PATH. If Lynx is missing, attempt to install it using the appropriate command for the OS (e.g., 'sudo apt update && sudo apt install lynx -y' for Debian/Ubuntu).
+        3. API Key Setup: Check if a `.env` file exists. If not, copy `.env.example` to `.env`. Ask me for my Perplexity API key (obtainable from https://www.perplexity.ai/settings/api) and update the `PERPLEXITY_API_KEY` value in the `.env` file.
+        4. Roo Code Configuration:
             a. Determine the absolute path to the `index.js` file in the current workspace (`rooresearcher`).
             b. Read the Roo Code MCP settings file (e.g., `~/.config/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json`). Add or update the `perplexity-search` entry within `mcpServers`, ensuring the `args` contains the correct absolute path to `index.js`.
             c. Read the Roo Code custom modes file (e.g., `~/.config/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/custom_modes.json`). Add or update the `research-mode` definition using the JSON snippet provided in this repository's README.md (section: Manual Installation / Troubleshooting).
-        4. Final Instructions: Inform me that the setup is complete and that I need to restart VS Code for the changes to take effect.
+        5. Final Instructions: Inform me that the setup is complete and that I need to restart VS Code for the changes to take effect.
 
         Note: You might need my approval to edit the Roo Code configuration files (`mcp_settings.json`, `custom_modes.json`) as they are located outside the current workspace. Please request permission before applying changes to these files.
         ```
@@ -92,10 +87,11 @@ Ensure the following are installed:
 
 ### 2. Clone & Install
     ```bash
-    git clone https://github.com/James-Cherished/rooresearcher.git # Or your fork's URL
+    git clone https://github.com/James-Cherished-Inc/roo-research-mode # Or your fork's URL
     cd rooresearcher
     npm install
     ```
+(Replace URL with https://github.com/James-Cherished/rooresearcher.git for experimental releases, or with your fork's URL)
 
 ### 3. Configure API Key
     *   `cp .env.example .env`
