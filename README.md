@@ -58,6 +58,7 @@ The easiest way to set up ResearchMode is to let Roo configure it for you.
         5. Final Instructions: Inform me that the setup is complete and that I need to restart VS Code for the changes to take effect.
 
         Note: You might need my approval to edit the Roo Code configuration files (`mcp_settings.json`, `custom_modes.json`) as they are located outside the current workspace. Please request permission before applying changes to these files.
+        
         ```
 
 2.  **Follow Roo's Instructions:** Roo will guide you through the process, potentially asking for your API key and confirmation to edit global configuration files.
