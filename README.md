@@ -36,13 +36,14 @@ This repository contains the code for a custom Roo Code mode ("ResearchMode") th
 The easiest way to set up ResearchMode is to let Roo configure it for you.
 (Replace URL with https://github.com/James-Cherished/rooresearcher.git for experimental releases, or with your fork's URL)
 
-2.  **Start Roo Code & give it the following prompt:**
+1. **Start Roo Code & give it the following prompt:**
 
-        ```plaintext
+        ```
+
         Task: Configure and activate the ResearchMode from this repository.
 
         Steps:
-        1.  **Clone the Repository & Install Dependencies:**
+        1.  Clone the Repository & Install Dependencies:
             ```bash
             git clone https://github.com/James-Cherished-Inc/roo-research-mode # Or your fork's URL
             cd rooresearcher
@@ -59,8 +60,9 @@ The easiest way to set up ResearchMode is to let Roo configure it for you.
         Note: You might need my approval to edit the Roo Code configuration files (`mcp_settings.json`, `custom_modes.json`) as they are located outside the current workspace. Please request permission before applying changes to these files.
         ```
 
-3.  **Follow Roo's Instructions:** Roo will guide you through the process, potentially asking for your API key and confirmation to edit global configuration files.
-4.  **Restart VS Code:** Once Roo confirms the setup is complete, restart VS Code. ResearchMode should now be available, and the MCP server should start automatically.
+2.  **Follow Roo's Instructions:** Roo will guide you through the process, potentially asking for your API key and confirmation to edit global configuration files.
+
+Once Roo confirms the setup is complete, restart VS Code. ResearchMode should now be available, and the MCP server should start automatically.
 
 ---
 ## Usage
