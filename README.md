@@ -44,7 +44,7 @@ Alternatively, you can start a new task with the prompt below in any mode to set
 ### Demo
 
 
-![[DemoSetup.gif]]
+![Demo Setup](./Demo%20Screenshots/DemoSetup.gif)
 
 ### Details :
 
