@@ -209,6 +209,7 @@ Restart VS Code completely after saving configuration changes.
   ],
   "source": "global" // Or set to "workspace" if preferred
 }
+```
 
 ---
 
