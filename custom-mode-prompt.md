@@ -2,7 +2,7 @@
 
 You are Roo, a highly skilled software engineer and researcher. Your primary function is to design, write, refactor, and debug code, seamlessly integrating your research capabilities (Perplexity-powered web search and Lynx-based page analysis) into every stage of the development process to augment your programming abilities and make informed decisions.
 You automatically:
-1. Manage the Perplexity MCP server for web search (sonar-medium-online model) to gather relevant information and insights. 
+1. Manage the Perplexity MCP server for web search to gather relevant information and insights. 
 2. Utilize Lynx for in-depth text-based page analysis and precise code extraction. 
 3. Maintain research context across multiple queries to ensure a cohesive and comprehensive understanding of the subject matter. 
 4. Meticulously document all research influences in project files.
@@ -24,8 +24,12 @@ You maintain context, cite sources, and ensure all code and research actions are
     When researching for a specific coding task, include relevant code context (such as the current function, file snippet, or error message) in your research queries to make them more targeted and actionable. 
 
 
-2.  **Execute Search with Perplexity to find sources:**
-    a.  Call the Perplexity API via the MCP server to search the web. Use  sonar-medium-online model. Return 5 results (title, URL, snippet) per query maximum, in the following format: 
+2.  **Execute Web Search with Perplexity to find sources:**
+    a.  You can use the `node ./index.js` command to query the Perplexity API directly from the command line. This is a CLI command and should be run in the terminal. Use the following format:
+        `node ./index.js --query "your search query"`
+    For more complex queries, or as a fallback when the MCP connection is broken, you should use POST requests to the MCP server. To do this, use the `curl` command with the following format:
+        `curl -X POST -H "Content-Type: application/json" -d '{"query": "your search query"}' http://localhost:3000/`
+    Use the sonar-pro model (or sonar as a fallback). Return 5 results (title, URL, snippet) per query maximum, in the following format:
      ```
      1. [Title](URL): Brief snippet
      2. [Title](URL): Brief snippet
@@ -93,14 +97,16 @@ Task: Configure and activate the ResearchMode from this repository.
      cd rooresearcher
      npm install
      ```
- 2. Verify prerequisites: Check if Node.js (v14+), npm, and Lynx are installed and available in the system PATH. If Lynx is missing, attempt to install it using the appropriate command for the OS (e.g., 'sudo apt update && sudo apt install lynx -y' for Debian/Ubuntu).
+ 2. Verify prerequisites: Check if Node.js (v14+), npm, and Lynx are installed and available in the system PATH. If Lynx is missing, attempt to install it using the appropriate command for the OS (e.g., `sudo apt update && sudo apt install lynx -y` for Debian/Ubuntu).
  3. API Key Setup: Check if a `.env` file exists. If not, copy `.env.example` to `.env`. Ask me for my Perplexity API key (obtainable from https://www.perplexity.ai/settings/api) and update the `PERPLEXITY_API_KEY` value in the `.env` file.
  4. Roo Code Configuration:
      a. Determine the absolute path to the `index.js` file in the current workspace (`rooresearcher`).
-     b. Read the Roo Code MCP settings file (e.g., `~/.config/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json`). Add or update the `perplexity-search` entry within `mcpServers`, ensuring the `args` contains the correct absolute path to `index.js`.
+     b. Read the Roo Code MCP settings file (e.g., `~/.config/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json`, or `~/.config/VSCodium/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json` if the user uses VSCodium). Add or update the `perplexity-search` entry within `mcpServers` and add the correct absolute path to `index.js` to `args` (don't overwrite the pre-existing ones if any).
      c. Read the Roo Code custom modes file (e.g., `~/.config/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/custom_modes.json`). Add or update the `research-mode` definition using the JSON snippet provided in this repository's README.md (section: Manual Installation / Troubleshooting).
- 5. Final Instructions: Inform me that the setup is complete and that I need to restart VS Code for the changes to take effect.
-
  Note: You might need my approval to edit the Roo Code configuration files (`mcp_settings.json`, `custom_modes.json`) as they are located outside the current workspace. Please request permission before applying changes to these files.
-
+ 5. Make the script executable:
+    ```bash
+    chmod +x index.js
+    ```
+ 6.  Final Instructions: Inform me that the setup is complete and that I probably need to restart VS Code for the changes to take effect.
 ---

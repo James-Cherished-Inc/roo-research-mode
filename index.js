@@ -1,7 +1,12 @@
-const express = require('express');
-const axios = require('axios');
-const fs = require('fs');
-require('dotenv').config();
+import { program } from 'commander';
+import express from 'express';
+import axios from 'axios';
+import fs from 'fs';
+import dotenv from 'dotenv';
+import { fileURLToPath, pathToFileURL } from 'url';
+import { dirname } from 'path';
+dotenv.config();
+
 const app = express();
 app.use(express.json());
 
@@ -13,35 +18,23 @@ if (!API_KEY) {
 
 const CACHE_FILE = './cache.json';
 
-app.post('/', async (req, res) => {
+async function getPerplexityResults(query) {
   try {
-    const query = req.body.query;
-    // Load cache from file
-    let cache = {};
-    if (fs.existsSync(CACHE_FILE)) {
-      try {
-        cache = JSON.parse(fs.readFileSync(CACHE_FILE, 'utf-8'));
-      } catch (e) {
-        cache = {};
-      }
-    }
-    // Return cached result if available
-    if (cache[query]) {
-      return res.json(cache[query]);
-    }
+    const model = 'sonar-pro';
+    const payload = {
+      model: model,
+      messages: [
+        {
+          role: 'user',
+          content: `Search the web for "${query}" and return a list of up to 5 results with titles, URLs, and brief snippets.`
+        }
+      ],
+      max_tokens: 200
+    };
 
     const response = await axios.post(
       'https://api.perplexity.ai/chat/completions',
-      {
-        model: 'sonar',
-        messages: [
-          {
-            role: 'user',
-            content: `Search the web for "${query}" and return a list of up to 5 results with titles, URLs, and brief snippets.`
-          }
-        ],
-        max_tokens: 200
-      },
+      payload,
       {
         headers: {
           Authorization: `Bearer ${API_KEY}`,
@@ -49,71 +42,54 @@ app.post('/', async (req, res) => {
         }
       }
     );
-    // Log the raw response for debugging
-    console.log('Perplexity raw response:', response.data);
 
     const content = response.data.choices?.[0]?.message?.content || '';
-    // Debug: log the content with visible line breaks
-    console.log('Perplexity content with line breaks:', JSON.stringify(content));
-
-    // Robust parsing for all observed Perplexity formats (ignoring bold/Markdown)
-    const results = [];
-    // Format 1: Markdown link
-    let regex = /\d+\.\s+\*{0,2}(.*?)\*{0,2}\s*\n\s*\[([^\]]+)\]\(([^)]+)\)\s*\n\s*([^\n]+)/g;
-    let match;
-    while ((match = regex.exec(content)) && results.length < 5) {
-      const title = match[1].trim();
-      const url = match[3].trim();
-      const snippet = match[4].trim();
-      results.push({ title, url, snippet });
-    }
-    // Format 2: Plaintext URL/Snippet
-    if (results.length === 0) {
-      regex = /\d+\.\s+\*{0,2}(.*?)\*{0,2}\s*\n\s*-\s*\*{0,2}URL\*{0,2}:\s*([^\n]+)\s*\n\s*-\s*\*{0,2}Snippet\*{0,2}:\s*([^\n]+)/g;
-      while ((match = regex.exec(content)) && results.length < 5) {
-        const title = match[1].trim();
-        const url = match[2].trim();
-        const snippet = match[3].trim();
-        results.push({ title, url, snippet });
-      }
-    }
-    // Format 3: Markdown link, no snippet line break
-    if (results.length === 0) {
-      regex = /\d+\.\s+\*{0,2}(.*?)\*{0,2}\s*\n\s*\[([^\]]+)\]\(([^)]+)\)\s*-*\s*([^\n]+)/g;
-      while ((match = regex.exec(content)) && results.length < 5) {
-        const title = match[1].trim();
-        const url = match[3].trim();
-        const snippet = match[4].trim();
-        results.push({ title, url, snippet });
-      }
-    }
-    // Format 4: Title, URL, snippet all as separate lines (no Markdown)
-    if (results.length === 0) {
-      regex = /\d+\.\s+\*{0,2}(.*?)\*{0,2}\s*\n\s*-\s*URL:\s*([^\n]+)\s*\n\s*-\s*([^\n]+)/g;
-      while ((match = regex.exec(content)) && results.length < 5) {
-        const title = match[1].trim();
-        const url = match[2].trim();
-        const snippet = match[3].trim();
-        results.push({ title, url, snippet });
-      }
-    }
-    // If still no results, return the raw content for further inspection
-    let output;
-    if (results.length === 0) {
-      output = { raw: content };
-      res.json(output);
-    } else {
-      output = results;
-      res.json(results);
-    }
-    // Save to cache
-    cache[query] = output;
-    fs.writeFileSync(CACHE_FILE, JSON.stringify(cache, null, 2));
+    return content;
   } catch (error) {
-    // Log full error for diagnostics
     console.error('Perplexity API error:', error.response ? error.response.data : error.message);
-    res.status(error.response?.status || 500).json({ error: error.response?.data || error.message });
+    throw error;
   }
-});
+}
 
-app.listen(3000, () => console.log('MCP server on port 3000'));
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+
+// CLI mode
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+  program
+    .version('0.0.1')
+    .description('CLI tool to query Perplexity API')
+    .option('-q, --query <string>', 'The query to search for')
+    .parse(process.argv);
+
+  const options = program.opts();
+
+  if (options.query) {
+    getPerplexityResults(options.query)
+      .then(results => {
+        console.log(results);
+        process.exit(0);
+      })
+      .catch(error => {
+        console.error('Error:', error.message);
+        process.exit(1);
+      });
+  } else {
+    program.outputHelp();
+    process.exit(1);
+  }
+} else {
+  // Server mode
+  app.post('/', async (req, res) => {
+    try {
+      const query = req.body.query;
+      const results = await getPerplexityResults(query);
+      res.json(results);
+    } catch (error) {
+      console.error('Perplexity API error:', error.message);
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  app.listen(3000, () => console.log('MCP server on port 3000'));
+}
