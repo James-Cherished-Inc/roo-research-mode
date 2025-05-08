@@ -29,7 +29,7 @@ async function getPerplexityResults(query) {
           content: `Search the web for "${query}" and return a list of up to 5 results with titles, URLs, and brief snippets.`
         }
       ],
-      max_tokens: 200
+      max_tokens: 1000
     };
 
     const response = await axios.post(
