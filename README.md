@@ -24,6 +24,24 @@ This repository contains the code for a custom Roo Code mode ("ResearchMode") th
 - [Credits](#credits)
 - [License (MPL 2.0)](#license)
 
+
+---
+
+This version of RooResearcher is specifically designed to work with the Perplexity Chat Endpoint, providing JSON-formatted answers. It is particularly well-suited for use with terminal `curl` requests.
+
+To use this repository:
+
+1.  Run `node index.js` in the `rooresearcher` directory. This will start the server.
+2.  Open a new terminal for sending `curl` requests.
+3.  Insert your desired JSON template at lines 31-35 of the [`index.js`](index.js) file. This template will be used to format the response from the Perplexity API.
+
+For example, you can use the following `curl` command:
+
+```bash
+curl -X POST -H "Content-Type: application/json" -d '{"query": "your search query"}' http://localhost:3000/
+```
+
+---
 ## Features
 
 *   **Perplexity Integration:** Uses the Perplexity API (via a local MCP server) for high-quality, up-to-date web search results using the `sonar` model.
