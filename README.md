@@ -252,10 +252,12 @@ Here are some frequently asked questions about ResearchMode:
 
 ## Contributing
 
-
 This is a FOSS project, made possible by Roo Code. Please feel free to share your work or contribute to this repo!
 
-We welcome contributions to this project! If you have any ideas for new features, bug fixes, or improvements, please feel free to submit a pull request.
+Contributions to this project are welcome! If you have any ideas for new features, bug fixes, or improvements, please feel free to submit a pull request.
+
+You can better reach me on X.
+Discuss on reddit: https://www.reddit.com/r/RooCode/comments/1k3uy7a/my_research_mode_with_perplexity_and_lynx/
 
 Here are some guidelines for contributing:
 
